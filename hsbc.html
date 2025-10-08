@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSBC - Who we are</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #000000;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            padding: 20px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .logo {
+            width: 120px;
+            margin-bottom: 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #000000;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff0000;
+        }
+
+        nav a.current {
+            border-bottom: 2px solid #ff0000;
+            font-weight: bold;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background-color: #f5f5f5;
+            padding: 15px 0;
+            font-size: 13px;
+        }
+
+        .breadcrumb a {
+            color: #000000;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            margin: 0 8px;
+        }
+
+        /* Banner Section */
+        .banner-section {
+            background-color: #fff;
+            padding: 60px 0;
+        }
+
+        .banner-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .banner-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .banner-text h1 {
+            color: #000000;
+            font-size: 36px;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .banner-text p {
+            color: #000000;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .banner-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .banner-image img {
+            width: 100%;
+            max-width: 700px;
+            height: auto;
+            display: block;
+        }
+
+        /* Our Businesses Section */
+        .businesses-section {
+            background-color: #e8e8e8;
+            padding: 50px 0;
+        }
+
+        .businesses-section h2 {
+            color: #000000;
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+
+        .business-categories {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .business-category {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .business-category h3 {
+            color: #000000;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Cards Section */
+        .cards-section {
+            background-color: #fff;
+            padding: 50px 0;
+        }
+
+        .card {
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            padding: 30px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .card-image {
+            flex-shrink: 0;
+        }
+
+        .card-image img {
+            width: 300px;
+            height: 189px;
+            display: block;
+        }
+
+        .card-content {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .card h3 {
+            color: #000000;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .card ul li {
+            color: #000000;
+            font-size: 14px;
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .card ul li:before {
+            content: "-";
+            position: absolute;
+            left: 0;
+        }
+
+        .apply-btn {
+            background-color: #ff0000;
+            color: #fff;
+            padding: 12px 40px;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 3px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .apply-btn:hover {
+            background-color: #cc0000;
+        }
+
+        /* Info Blocks Section */
+        .info-blocks {
+            background-color: #f5f5f5;
+            padding: 50px 0;
+        }
+
+        .blocks-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .info-block {
+            flex: 1;
+            min-width: 250px;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .info-block h3 {
+            color: #000000;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .info-block a {
+            color: #ff0000;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .info-block a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #999999;
+            padding: 30px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #999999;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        .copyright {
+            color: #999999;
+            font-size: 13px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .banner-text h1 {
+                font-size: 28px;
+            }
+
+            .business-categories {
+                flex-direction: column;
+            }
+
+            .card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .card-image img {
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <img src="images/HSBC.png" alt="HSBC Logo" class="logo">
+            <nav>
+                <a href="#" class="current">Who we are</a>
+                <a href="https://www.hsbc.com/our-approach">Our approach</a>
+                <a href="https://www.hsbc.com/investors">Investors</a>
+                <a href="https://www.hsbc.com/media">Media</a>
+                <a href="#">Careers</a>
+                <a href="#">Online Banking</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="#">Home</a>
+            <span>›</span>
+            <span>Who we are</span>
+        </div>
+    </div>
+
+    <!-- Banner Section -->
+    <section class="banner-section">
+        <div class="container">
+            <div class="banner-content">
+                <div class="banner-text">
+                    <h1>We connect customers to opportunities</h1>
+                    <p>HSBC is one of the largest banking and financial services organisations in the world, with operations in 64 countries and territories. We aim to be where the growth is, enabling businesses to thrive and economies to prosper, and, ultimately, helping people to fulfil their hopes and realise their ambitions.</p>
+                </div>
+                <div class="banner-image">
+                    <img src="images/banner-image.jpg" alt="People running on beach">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Businesses Section -->
+    <section class="businesses-section">
+        <div class="container">
+            <h2>Our businesses</h2>
+            <div class="business-categories">
+                <div class="business-category">
+                    <h3>Wealth and Personal Banking</h3>
+                </div>
+                <div class="business-category">
+                    <h3>Commercial Banking</h3>
+                </div>
+                <div class="business-category">
+                    <h3>Global Banking and Markets</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cards Section -->
+    <section class="cards-section">
+        <div class="container">
+            <!-- Premier Mastercard -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="images/card-1.jpg" alt="Premier Mastercard">
+                </div>
+                <div class="card-content">
+                    <h3>Premier Mastercard</h3>
+                    <ul>
+                        <li>Accelerated Rewards</li>
+                        <li>Redeem free flights</li>
+                        <li>Enjoy free travel accident insurance and travel inconvenience coverage</li>
+                    </ul>
+                    <a href="http://hsbc.com.ph/" class="apply-btn">Apply now</a>
+                </div>
+            </div>
+
+            <!-- HSBC Platinum Visa Credit Card -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="images/card-2.jpg" alt="HSBC Platinum Visa Credit Card">
+                </div>
+                <div class="card-content">
+                    <h3>HSBC Platinum Visa Credit Card</h3>
+                    <ul>
+                        <li>Accelerated Rewards</li>
+                        <li>Redeem free flights</li>
+                        <li>Enjoy free travel accident insurance and travel inconvenience coverage</li>
+                    </ul>
+                    <a href="http://hsbc.com.ph/" class="apply-btn">Apply now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Blocks -->
+    <section class="info-blocks">
+        <div class="container">
+            <div class="blocks-container">
+                <div class="info-block">
+                    <h3>How to contact us</h3>
+                    <a href="https://www.hsbc.com/who-we-are/contact-us">Find out more</a>
+                </div>
+                <div class="info-block">
+                    <h3>How to open an account</h3>
+                    <a href="https://www.hsbc.com/#online-banking">Find out more</a>
+                </div>
+                <div class="info-block">
+                    <h3>How to apply online</h3>
+                    <a href="https://www.hsbc.com/#online-banking">Find out more</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#">Cookie policy</a>
+                    <a href="#">Terms and condition</a>
+                </div>
+                <div class="copyright">
+                    © Copyright. The Hongkong and Shanghai Banking Corporation Limited 2024. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
